@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.py[cod]
+explore.csv
+holdout.csv
+pilot-outcomes.csv

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Headline experiments · Launch review</title>
+<style>
+:root{--ink:#102b3a;--teal:#006f63;--mint:#71e2c5;--gold:#ffc48a;--rule:#d8e2e3;--paper:#f3f6f5;--muted:#476371}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.45 Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{background:var(--ink);color:#fdfcf5;padding:18px 0 54px}
+.wrap,main{width:min(1150px,94%);margin:auto}
+main{margin-top:-34px}
+.flex,.brand,.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.flex{justify-content:space-between}
+.brand,.tag{font-size:12px;font-weight:bold;letter-spacing:1.6px;text-transform:uppercase}
+.brand{color:var(--mint)}
+.brand svg{width:32px;height:32px}
+.archive{font-size:13px;color:#c9d9df}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(28px,3.1vw,44px);line-height:1.12;letter-spacing:-.036em;margin:19px 0 9px}
+header p{color:#d1e1e5}
+h2{font-size:23px;line-height:1.2;letter-spacing:-.025em}
+h3{font-size:17px}
+p,small{color:var(--muted)}
+small{font-size:13px;line-height:1.4;display:block}
+.grid{display:grid;grid-template-columns:1.53fr 1fr;gap:18px}
+article{background:white;border:1px solid var(--rule);border-radius:16px;padding:25px;box-shadow:0 4px 12px #102b3a04;min-width:0}
+article+article:not(.grid article),.grid+article{margin-top:18px}
+.tag{color:var(--teal);font-size:11px}
+.hero{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:8px 0}
+.hero strong{font-size:56px;line-height:1.1;letter-spacing:-.04em}
+.hero div{font-size:16px;font-weight:bold}
+.hero small{font-weight:normal}
+#axis{position:relative;height:102px;margin:18px 12px 10px}
+.track{position:absolute;top:39px;left:0;width:100%;height:8px;border-radius:6px;background:#e5edee}
+#range{position:absolute;top:38px;background:var(--teal);height:10px;border-radius:6px}
+#mean{position:absolute;width:23px;top:31px;height:23px;border-radius:50%;background:var(--ink);border:3px solid white;transform:translateX(-50%)}
+#target{position:absolute;top:23px;height:40px;border-left:3px dashed #be681c}
+#flag,.tick{position:absolute;font-size:13px;white-space:nowrap;transform:translateX(-50%)}
+#flag{top:0;color:#914c0e;font-weight:bold}
+.tick{top:67px;color:var(--muted)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule);gap:12px;padding-top:14px}
+.metrics strong{display:block;font-size:23px;line-height:1.4}
+.assumption{border-top:1px solid var(--rule);padding-top:13px;margin-top:13px;font-size:14px}
+button,input,select{font:inherit;accent-color:var(--teal)}
+button,select,input[type=search]{background:white;color:var(--ink);border:1px solid #a8bdc3;border-radius:8px;font-size:14px;font-weight:600;padding:9px 13px;min-height:40px;max-width:100%}
+button,select,input[type=range]{cursor:pointer}
+button:hover:not(:disabled){background:#e8f5f3}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e29254;outline-offset:3px}
+button.dark{background:var(--ink);color:white;border-color:var(--ink)}
+button.dark:hover{background:var(--teal)}
+label{font-weight:600;font-size:14px}
+output{font-size:18px;font-weight:bold;color:var(--teal)}
+input[type=range]{margin:3px 0;width:100%;height:22px}
+.controls>p{margin:8px 0 12px;font-size:14px}
+.actions{gap:8px;margin-top:8px}
+.verdict{padding:15px 17px;background:#fff3e5;border-left:4px solid #d38a3f;border-radius:8px;color:#693806;margin-top:16px}
+.verdict.pass{background:#e4f7f1;color:#075749;border-color:#058271}
+.verdict strong{font-size:19px;line-height:1.3}
+.verdict p{font-size:14px;color:inherit;margin-top:5px}
+#net{font-size:19px;font-weight:bold}
+.audit .flex+p,.evidence h2+p{margin:8px 0 16px;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:right;border-bottom:1px solid var(--rule);padding:11px 6px}
+th{font-size:12px;color:var(--muted);font-weight:600}
+th:first-child,td:first-child{text-align:left}
+tr.chosen{background:#e7f6f2}
+tr.chosen button{color:#00574d;font-weight:bold}
+td button{border:0;padding:0 5px;background:transparent;min-height:30px;text-align:left;text-decoration:underline;text-underline-offset:3px}
+.mini{position:relative;min-width:130px;height:16px;background:linear-gradient(to right,#edf1f3 29.4%,#c8883a 29.4% 30%,#edf1f3 30%)}
+.mini i,.mini b{position:absolute;top:6px;background:#367f78;height:4px;left:0}
+.mini b{top:2px;width:12px;height:12px;border-radius:50%;background:var(--ink);transform:translateX(-50%)}
+.audit .tag,.evidence .tag{display:block;margin:0 0 6px}
+#caution{margin-top:14px}
+.audit select{margin-left:6px}
+.evidence .flex{margin:14px 0}
+#search{width:240px;font-weight:normal}
+#rows small{font-size:12px}
+#rows td:first-child{overflow-wrap:anywhere}
+.code{font-family:monospace;font-size:13px}
+.pos{color:#006c58}
+.neg{color:#914322}
+footer{font-size:13px;color:var(--muted);margin:20px 0 34px}
+footer p+p{margin-top:7px}
+.mobile{display:none}
+@media(max-width:870px){.grid{grid-template-columns:1fr} .chartcell{display:none} article{padding:20px} .wrap,main{width:94%}}
+@media(max-width:620px){
+header{padding-top:14px}header p{font-size:14px}.archive{font-size:12px}h2{font-size:21px}
+article{padding:16px 13px;border-radius:12px}.hero strong{font-size:45px}.hero div{font-size:15px}
+.metrics{gap:7px}.metrics strong{font-size:clamp(15px,4.3vw,21px)}small{font-size:12px}
+th,td{font-size:12px;padding:9px 3px}td button{font-size:13px;padding:2px}
+.hide,.evidence thead{display:none}.mobile{display:block}
+#rows tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule);gap:8px;padding:14px 0}
+#rows td{padding:0;text-align:left;border:0;font-size:14px}
+#rows td:first-child{grid-column:1/-1}
+#rows td:first-child .code{display:inline-block}
+#rows td:not(:first-child)::before{display:block;content:attr(data-col);font-size:11px;color:var(--muted);font-weight:bold}
+.evidence table,.evidence tbody{display:block}
+#search{width:100%}.audit select{margin-left:0}
+.verdict strong,#net{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="flex"><span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16H11C16 16 15 7 21 7H27M11 16C16 16 15 25 21 25H27" fill="none" stroke="#71e2c5" stroke-width="3"/><circle cx="27" cy="7" r="4" fill="#71e2c5"/><circle cx="27" cy="25" r="4" fill="#ffc48a"/></svg>Experiment review</span><span class="archive">Editorial strategy &nbsp; / &nbsp; 2013–2015 archive</span></div>
+<h1>Should longer headlines become the default?</h1>
+<p>Same story, same image, different wording. Compare the longest and shortest options offered in each test.</p>
+</div></header>
+<main>
+<div class="grid">
+<article>
+<div class="tag">Holdout evidence &nbsp; / &nbsp; equal weight per test</div>
+<div class="hero"><strong id="effect"></strong><div>clicks per 10,000 impressions<small id="interval"></small></div></div>
+<div id="axis" role="img"><div class="track"></div><div id="range"></div><div id="mean"></div><div id="target"></div><div id="flag"></div></div>
+<div class="metrics">
+<div><small>Paired tests</small><strong id="n"></strong></div>
+<div><small>Shorter CTR</small><strong id="short"></strong></div>
+<div><small>Longer CTR</small><strong id="long"></strong></div>
+</div>
+<div class="verdict" id="verdict" role="status">
+<div class="flex"><strong id="decision"></strong><span id="net"></span></div>
+<p id="why"></p>
+</div>
+</article>
+<article class="controls">
+<h2>What would pay for the edit?</h2>
+<p>Model 10 million future impressions. Costs and contribution are planning assumptions.</p>
+<div class="flex"><label for="cost">Extra review cost</label><output id="costVal" for="cost"></output></div>
+<input id="cost" type="range" min="0" max="2500" step="50" value="1000">
+<div class="flex"><label for="value">Contribution per extra click</label><output id="valueVal" for="value"></output></div>
+<input id="value" type="range" min="5" max="50" step="5" value="20">
+<div class="actions"><button id="lean">£500 review</button><button id="reset">Reset</button><button id="save" class="dark">Export decision</button></div>
+<div class="assumption"><div class="flex"><b>Net range</b><b id="bounds"></b></div><p id="cap"></p></div>
+</article>
+</div>
+<article class="audit">
+<div class="flex"><div><span class="tag">Sensitivity analysis</span><h2>Does the finding travel?</h2></div>
+<label for="split">Archive partition <select id="split"><option value="holdout">Holdout</option><option value="explore">Exploration</option></select></label></div>
+<p>Choose a row to inspect the underlying tests below. The launch decision stays tied to the primary holdout. The gold line marks the original +5 target.</p>
+<table><thead><tr><th>Comparison</th><th>Tests</th><th class="hide">Impressions</th><th>Gain / 10k</th><th class="chartcell">95% interval</th><th>Low – high</th></tr></thead><tbody id="views"></tbody></table>
+<small id="caution"></small>
+</article>
+<article class="evidence">
+<span class="tag">Evidence explorer</span><h2 id="detail"></h2>
+<p id="note"></p>
+<div class="flex"><input type="search" id="search" placeholder="Test ID or YYYY-MM" aria-label="Search test ID or date">
+<label for="sort">Order <select id="sort"><option value="date">Date</option><option value="high">Largest gain</option><option value="low">Largest loss</option><option value="srm">Lowest SRM p</option></select></label>
+<button class="dark" id="export">Export tests</button></div>
+<table><thead><tr><th>Date and test ID</th><th>Characters</th><th>Shorter clicks / views</th><th>Longer clicks / views</th><th>Gain / 10k</th><th>SRM p</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="flex"><small id="count" aria-live="polite"></small><div class="actions"><button id="back">Previous</button><button id="next">Next</button></div></div>
+<small>Sample ratio mismatch (SRM) compares all original arm counts against equal shares. The screen excludes p below 0.001. Individual results can vary widely by chance.</small>
+</article>
+<footer>
+<p>Source · Matias, Munger, Aubin Le Quéré and Ebersole (2021), Upworthy Research Archive, CC BY 4.0. Independent analysis of the exploratory and holdout files. Excludes the archive’s flagged dates from 25 June 2013 through 10 January 2014.</p>
+<p>CTR means clicks divided by assigned impressions. Intervals cluster tests by creation week. The archive cannot isolate length from wording, verify unique readers or measure reading quality. Before rollout, run a current randomized pilot and check qualified reads and complaints.</p>
+</footer>
+</main>
+<script>
+const data=__PAYLOAD__;
+const $=id=>document.getElementById(id);
+const text=(id,v)=>$(id).textContent=v;
+const fmt=x=>Number(x).toLocaleString('en-GB');
+const gbp=x=>Math.round(x).toLocaleString('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0});
+const fixed=x=>Number(x).toFixed(2);
+const gain=x=>(x>0?'+':'')+fixed(x);
+const rate=x=>(100*x).toFixed(3)+'%';
+const primary=data.effects.find(r=>r.split==='holdout'&&r.view==='primary');
+let scenario;
+function assess(){
+ const m=primary,cost=+$('cost').value,pence=+$('value').value,worth=10*pence,need=cost/worth;
+ const pass=+m.lower>need,net=worth*m.delta-cost,low=worth*m.lower-cost,high=worth*m.upper-cost;
+ const decision=pass?'Pilot eligible':'Hold the launch';
+ scenario={cost_gbp:cost,pence_per_click:pence,future_views:10000000,target_per_10000:fixed(need),net_gbp:fixed(net),low_gbp:fixed(low),high_gbp:fixed(high),decision};
+ text('costVal',gbp(cost));text('valueVal',pence+'p');text('effect',gain(m.delta));
+ text('interval','95% interval '+gain(m.lower)+' to '+gain(m.upper)+' · '+fmt(m.impressions)+' impressions');
+ text('n',fmt(m.tests));text('short',rate(m.short_ctr));text('long',rate(m.long_ctr));
+ text('decision',decision);text('net',gbp(net)+' expected net');
+ $('verdict').classList.toggle('pass',pass);
+ text('why',pass?'The lower bound clears the '+fixed(need)+' click hurdle. Verify reading quality in a live test before rollout.':(need>=m.upper?'Even the upper bound falls at or below the ':'The lower bound does not clear the ')+fixed(need)+' click hurdle. Keep the current process.');
+ text('bounds',gbp(low)+' to '+gbp(high));text('cap','At the lower bound, extra clicks cover up to '+gbp(worth*m.lower)+' in review costs.');
+ const max=Math.max(10,Math.ceil(need/5)*5),pct=x=>100*x/max+'%';
+ $('range').style.left=pct(m.lower);$('range').style.width=pct(m.upper-m.lower);
+ $('mean').style.left=pct(m.delta);$('target').style.left=pct(need);
+ $('flag').style.left=pct(Math.min(max*.78,Math.max(max*.22,need)));text('flag','Target '+fixed(need));
+ $('axis').setAttribute('aria-label',$('interval').textContent+', target '+fixed(need));
+ $('axis').querySelectorAll('.tick').forEach(node=>node.remove());
+ for(let i=0;i<=5;i++){const el=document.createElement('span');el.className='tick';el.style.left=20*i+'%';el.textContent=max*i/5;$('axis').appendChild(el)}
+}
+$('lean').onclick=()=>{$('cost').value=500;$('value').value=20;assess()};
+$('reset').onclick=()=>{$('cost').value=1000;$('value').value=20;assess()};
+$('cost').oninput=$('value').oninput=assess;
+const views={
+ primary:['All eligible','Each test contributes one comparison. A rise in clicks alone cannot establish that readers benefited.'],
+ traffic:['Traffic weighted','Both arms use the same test weight, proportional to combined pair impressions. This gives larger tests more influence.'],
+ wide:['Gap ≥ 30 chars','Exploratory slice with larger differences in wording. The contrast does not identify an optimal length.'],
+ narrow:['Gap < 30 chars','Exploratory slice. Comparing this estimate with the larger gap does not randomize the size of the edit.'],
+ stable:['500+ per option','Exclude thin pairs with fewer than 500 impressions on either side. This is a sensitivity check.'],
+ restore_srm:['Restore SRM flags','Diagnostic only. Reintroduce pairs that failed the equal-allocation screen. Flagged comparisons may be biased.']
+};
+let view='primary',selected=[],displayed=[],page=0;
+const size=5;
+function redraw(){
+ const split=$('split').value;
+ const table=data.effects.filter(r=>r.split===split);
+ $('views').innerHTML=table.map(r=>'<tr class="'+(view===r.view?'chosen':'')+'"><td><button data-view="'+r.view+'" aria-pressed="'+(view===r.view)+'">'+views[r.view][0]+'</button></td><td>'+fmt(r.tests)+'</td><td class="hide">'+fmt(r.impressions)+'</td><td><b>'+gain(r.delta)+'</b></td><td class="chartcell"><div class="mini"><i style="left:'+100*r.lower/17+'%;width:'+100*(r.upper-r.lower)/17+'%"></i><b style="left:'+100*r.delta/17+'%"></b></div></td><td>'+fixed(r.lower)+' – '+fixed(r.upper)+'</td></tr>').join('');
+ $('views').querySelectorAll('button').forEach(b=>b.onclick=()=>{view=b.dataset.view;redraw();$('views').querySelector('[aria-pressed=true]').focus({preventScroll:true})});
+ const row=table.find(r=>r.view===view);
+ text('caution','Longer variants received a higher click rate in '+fmt(row.long_wins)+' of '+fmt(row.tests)+' tests in this view. These are raw wins. Sorting by outcome highlights noisy extremes.');
+ text('detail',(split==='explore'?'Exploration':'Holdout')+' · '+views[view][0]);
+ text('note',views[view][1]);
+ selected=data.groups[split].map(r=>Object.fromEntries(data.keys.map((k,i)=>[k,r[i]]))).filter(r=>{
+  if(view==='restore_srm')return true;
+  if(r.status!=='included')return false;
+  if(view==='wide')return r.long_len-r.short_len>=30;
+  if(view==='narrow')return r.long_len-r.short_len<30;
+  if(view==='stable')return Math.min(r.short_n,r.long_n)>=500;
+  return true;
+ });
+ if(selected.length!==+row.tests)throw new Error('Selection does not reconcile');
+ $('search').value='';filter();
+}
+function filter(){
+ const q=$('search').value.toLowerCase().trim(),mode=$('sort').value;
+ displayed=selected.filter(r=>r.test_id.includes(q)||r.started.includes(q));
+ if(mode!=='date')displayed.sort((a,b)=>mode==='high'?b.delta-a.delta:mode==='low'?a.delta-b.delta:a.srm_p-b.srm_p);
+ page=0;paint();
+}
+function paint(){
+ const start=page*size,end=Math.min(displayed.length,start+size);
+ $('rows').innerHTML=displayed.slice(start,end).map(r=>'<tr><td>'+r.started+'<small class="code">'+r.test_id+'</small></td><td data-col="Short → long">'+r.short_len+' → '+r.long_len+'</td><td data-col="Shorter clicks / views">'+fmt(r.short_clicks)+' / '+fmt(r.short_n)+'</td><td data-col="Longer clicks / views">'+fmt(r.long_clicks)+' / '+fmt(r.long_n)+'</td><td data-col="Gain / 10k" class="'+(r.delta>=0?'pos':'neg')+'"><b>'+gain(r.delta)+'</b></td><td data-col="SRM p">'+(r.srm_p<.001?'&lt;0.001':r.srm_p.toFixed(3))+'<small>'+r.arms+' arms</small></td></tr>').join('');
+ text('count',displayed.length?fmt(start+1)+'–'+fmt(end)+' of '+fmt(displayed.length)+' tests':'No matching test IDs or dates');
+ $('back').disabled=!page;$('next').disabled=end>=displayed.length;$('export').disabled=!displayed.length;
+}
+$('split').onchange=redraw;$('search').oninput=filter;$('sort').onchange=filter;
+$('back').onclick=()=>{page--;paint()};$('next').onclick=()=>{page++;paint()};
+function download(name,rows){
+ const keys=Object.keys(rows[0]);
+ const lines=[keys.join(','),...rows.map(r=>keys.map(k=>r[k]).join(','))];
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'text/csv'}));a.download=name+'.csv';
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+$('save').onclick=()=>download('launch-decision',[{...primary,...scenario}]);
+$('export').onclick=()=>download('headline-tests',displayed.map(r=>({partition:$('split').value,view,...r})));
+assess();redraw();
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+split,status,tests,packages,all_arm_impressions,all_arm_clicks
+explore,all,4873,22666,81024151,1231208
+explore,archive risk,1050,4278,16835852,387670
+explore,missing stimulus,5,22,53076,1250
+explore,no comparable pair,1836,8938,30852215,464274
+explore,small expected count,0,0,0,0
+explore,sample ratio,10,44,168606,2360
+explore,included,1972,9384,33114402,375654
+holdout,all,4871,22600,80719569,1209782
+holdout,archive risk,1059,4304,16872287,393440
+holdout,missing stimulus,8,33,106290,1655
+holdout,no comparable pair,1744,8420,29457561,423583
+holdout,small expected count,0,0,0,0
+holdout,sample ratio,5,20,75725,1799
+holdout,included,2055,9823,34207706,389305
